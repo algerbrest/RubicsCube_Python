@@ -13,7 +13,7 @@ import numpy as np
 import random
 
 ####################################################################################
-####################     Construction du Cube 2x2 par face   #######################
+####################     Construct a cube 2x2 per face   #######################
 ####################################################################################
 
 # tiles is a structure that group all the tiles of the rubiscube ; 24 in total
@@ -57,7 +57,10 @@ for rank,side in enumerate(tile_pos):
 ####################     Create a list associating the tiles   #######################
 ######################################################################################
 
-positions = {'front_top': [], 'front_bottom': [], 'back': [], 'right': [], 'bottom': [], 'top': []}
+#positions = {'front_top': [], 'front_bottom': [], 'back': [], 'right': [], 'bottom': [], 'top': []}
+
+positions = {}
+
 
 positions['front_top']     = (tiles[0],tiles[1])
 positions['front_bottom']  = (tiles[2],tiles[3])
@@ -299,8 +302,21 @@ def l():
         rate(30)    
 
  
+######################################################################################
+######################     Reset Initial state  ######################################
+######################################################################################
+def ResetPos():
+    for tile in tiles:
+          tile.rotate(angle = angle[rank][0],axis=angle[rank][1])
+         
+    
+
+
 # input("f_prime ?")    
 # f_prime()    
+
+
+
     
     
 # pieces = positions['front_bottom']
@@ -312,16 +328,7 @@ def l():
 
 
 
-
 # pieces = positions['top']
 # for tile in pieces:
-#     tile.rotate(angle= dA,axis = vector(0,0,1),origin=vector(0,0,0))
-    
-   
-
-
-
-
-
-
+#     tile.rotate(angle= dA,axis = vector(0,0,1),origin=vector(0,0,0))   
 
